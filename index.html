@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALLL</title>
+  <link rel="stylesheet" href="tron.css">
+</head>
+<body>
+  <div class="nav">
+    <div class="logo" onclick="showPortada()">★</div>
+    <h1 class="title">ALLL</h1>
+  </div>
+
+  <div class="grid">
+    <div class="box"><span>ALLL Studio</span></div>
+    <div class="box"><span>Collection 01</span></div>
+    <div class="box"><span>Void Denim</span></div>
+    <div class="box"><span>Bleak Form</span></div>
+    <div class="box"><span>Project 05</span></div>
+    <div class="box"><span>Velvet Noise</span></div>
+    <div class="box"><span>Dark Luxury</span></div>
+    <div class="box"><span>New York Noir</span></div>
+    <div class="box"><span>Chic Mirage</span></div>
+  </div>
+
+  <div class="portada" id="portada">
+    <div class="logo-back" onclick="hidePortada()">★</div>
+    <h1>ALLL</h1>
+    <p>// Portafolio</p>
+    <p>Contacto: IG <span>@alll</span></p>
+    <p>Ubicación: Sector 7 - Distrito 9</p>
+  </div>
+
+  <script>
+    function showPortada() {
+      const portada = document.getElementById('portada');
+      portada.classList.add('show');
+      document.body.classList.add('flash');
+      setTimeout(() => document.body.classList.remove('flash'), 300);
+    }
+
+    function hidePortada() {
+      const portada = document.getElementById('portada');
+      portada.classList.remove('show');
+      document.body.classList.add('flash');
+      setTimeout(() => document.body.classList.remove('flash'), 300);
+    }
+  </script>
+</body>
+</html>

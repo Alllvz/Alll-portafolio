@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  transition: background 0.5s ease;
+}
+
+body.flash {
+  background: radial-gradient(circle, #ff00aa, #000);
+  animation: flash 0.3s ease;
+}
+
+@keyframes flash {
+  from { filter: brightness(4); }
+  to { filter: brightness(1); }
+}
+
+/* Barra superior */
+.nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 25px;
+}
+
+.logo {
+  position: absolute;
+  left: 40px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #ff00aa;
+  transition: transform 0.2s ease, text-shadow 0.2s;
+}
+.logo:hover {
+  transform: rotate(10deg) scale(1.1);
+  text-shadow: 0 0 15px #ff00aa;
+}
+
+.title {
+  text-align: center;
+  font-size: 38px;
+  letter-spacing: 4px;
+  color: #ff00aa;
+}
+
+/* Recuadros */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 40px;
+  justify-items: center;
+}
+
+.box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 0, 170, 0.3);
+  width: 250px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  position: relative;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.box:hover {
+  background: rgba(255, 0, 170, 0.15);
+  transform: translateY(-5px) rotateX(5deg);
+  box-shadow: 0 0 25px #ff00aa66;
+}
+
+/* Texto con efecto 3D */
+.box span {
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 2px;
+  transition: all 0.4s ease;
+  text-shadow: 0 0 5px #ff00aa44;
+}
+
+.box:hover span {
+  transform: translateZ(20px);
+  text-shadow: 0 0 20px #ff00aa, 0 0 40px #ff0088;
+}
+
+/* Portada */
+.portada {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #000 20%, #1a001f 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.portada.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.portada h1 {
+  font-size: 80px;
+  color: #ff00aa;
+}
+
+.portada p {
+  margin-top: 10px;
+  font-size: 18px;
+  color: #ddd;
+}
+
+.portada span {
+  color: #ff00aa;
+}
+
+.logo-back {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  font-size: 30px;
+  color: #ff00aa;
+  cursor: pointer;
+  transition: transform 0.2s ease, text-shadow 0.2s;
+}
+.logo-back:hover {
+  transform: rotate(-10deg) scale(1.1);
+  text-shadow: 0 0 15px #ff00aa;
+}
+
